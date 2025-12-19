@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PRU Robotics — Teams</title>
+
+    <!-- Favicons -->
+    <link href="assets/logo/favicon.png" rel="icon" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&family=Raleway:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS Libraries (match index.html) -->
+    <link rel="stylesheet" href="/node_modules/aos/dist/aos.css" />
+    <link rel="stylesheet" href="/node_modules/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+
+    <!-- TEAM CARD (premium + centered) -->
+    <style>
+      /* =========================
+         TEAM MEMBER CARD STYLE
+      ========================= */
+
+      .member-card {
+        border-radius: 18px;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        text-align: center;
+        height: 100%;
+      }
+
+      .member-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .member-avatar {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .member-card .card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .member-card h5 {
+        font-weight: 600;
+        margin-top: 8px;
+      }
+
+      .member-card .text-muted {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .badge-role {
+        padding: 6px 14px;
+        font-size: 0.75rem;
+        border-radius: 20px;
+      }
+
+      .member-card .social a {
+        font-size: 1.1rem;
+        transition: color 0.2s ease;
+      }
+
+      .member-card .social a:hover {
+        color: var(--bs-primary);
+      }
+
+      /* e-mail satırı daha toplu */
+      .member-card .member-email a {
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+
+  <body class="index-page">
+    <!-- Header (match index.html) -->
+    <header id="header" class="header d-flex align-items-center sticky-top">
+      <div class="container-fluid container-xl position-relative d-flex align-items-center">
+        <a href="/index.html" class="logo d-flex align-items-center me-auto">
+          <img src="assets/logo/logo-yatay.png" alt="Main Logo" />
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="/index.html#about" class="active">Home</a></li>
+            <li><a href="/index.html#photos">Photo Gallery</a></li>
+            <li><a href="/teams.html">Teams</a></li>
+            <li><a href="/technical.html">Technical</a></li>
+            <li><a href="/competitions.html">Competitions</a></li>
+            <li><a href="/sponsors.html">Sponsors</a></li>
+            <li><a href="/index.html#about">About Us</a></li>
+            <li><a href="/index.html#contact">Contact</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Page Title -->
+      <section class="page-title">
+        <div class="container">
+          <h1>Our Team</h1>
+          <div class="breadcrumbs">
+            <ol>
+              <li><a href="/index.html">Home</a></li>
+              <li>Teams</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Team Intro -->
+      <section class="team-hero section light-background">
+        <div class="container" data-aos="fade-up">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <div class="section-title pb-3">
+                <p>Meet the Team</p>
+              </div>
+              <p>
+                We are a 13-member, multi-disciplinary team working on autonomous surface systems — software, perception,
+                electronics, mechanics, test and operations.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="https://github.com/PRU-Robotics" target="_blank" class="btn btn-get-started">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters / Search -->
+      <div class="filters-bar py-3">
+        <div class="container">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-sm-6">
+              <input
+                id="searchInput"
+                class="form-control"
+                type="search"
+                placeholder="Search by name, role, department…"
+                aria-label="Search"
+              />
+            </div>
+            <div class="col-12 col-sm-6 text-sm-end">
+              <select id="roleFilter" class="form-select d-inline-block w-auto me-2" aria-label="Filter by role">
+                <option value="">All roles</option>
+                <option>Team Lead</option>
+                <option>Software</option>
+                <option>Electronics</option>
+                <option>Mechanics</option>
+              </select>
+              <select id="yearFilter" class="form-select d-inline-block w-auto" aria-label="Filter by year">
+                <option value="">All years</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Grid -->
+      <section class="section">
+        <div class="container">
+          <div id="teamGrid" class="row gy-4" data-aos="fade-up"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (match index) -->
+    <footer id="contact" class="footer">
+      <div class="container footer-top">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-4 footer-about">
+            <a href="/index.html" class="logo d-flex align-items-center">
+              <img src="assets/logo/logo-yatay.png" alt="Second Logo" />
+            </a>
+            <div class="footer-contact pt-3">
+              <p>Postane, Eflatun Sk. No:8</p>
+              <p>34940 Tuzla/Istanbul</p>
+              <p>
+                <strong>Email: </strong
+                ><a href="mailto:robot-kulubu@pirireis.edu.tr">robot-kulubu@pirireis.edu.tr</a>
+              </p>
+            </div>
+            <div class="social-links d-flex mt-4">
+              <a href="https://www.instagram.com/pruroboticss/" target="_blank"><i class="bi bi-instagram"></i></a>
+              <a href="https://www.linkedin.com/company/pru-robotics/" target="_blank"><i class="bi bi-linkedin"></i></a>
+              <a href="https://github.com/PRU-Robotics" target="_blank"><i class="bi bi-github"></i></a>
+              <a href="https://www.youtube.com/@prurobotics9481" target="_blank"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-4 footer-links">
+            <h4>Quick Access</h4>
+            <ul>
+              <li><a href="/index.html">Home</a></li>
+              <li><a href="/index.html#photos">Photo Gallery</a></li>
+              <li><a href="/teams.html">Teams</a></li>
+              <li><a href="/index.html#about">About Us</a></li>
+              <li><a href="/index.html#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-4 footer-links">
+            <h4>Our Teams Community</h4>
+            <ul>
+              <li><a href="https://github.com/PRU-Robotics" target="_blank">PRU-İDA Team</a></li>
+              <li><a href="https://www.instagram.com/pruroboticss/" target="_blank">Axiolite-TENGİZ Team</a></li>
+              <li><a href="https://www.linkedin.com/company/pru-robotics/" target="_blank">Test Team</a></li>
+              <li><a href="https://www.instagram.com/pruroboticss/" target="_blank">Social Media Team</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="container copyright text-center mt-4">
+        <p>
+          <span>Copyright © 2025</span>
+          <strong class="px-1 sitename">PRU Robotics</strong>
+          <span>All rights reserved.</span>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- JS (match index) -->
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/node_modules/aos/dist/aos.js"></script>
+    <script type="module" src="/src/js/main.js"></script>
+
+    <!-- Inline roster + render -->
+    <script>
+      // Dept codes -> full names
+      const DEPT_MAP = {
+        ISE: "Information Systems Engineering",
+        NAME: "Naval Architecture and Marine Engineering",
+        EEE: "Electrical and Electronics Engineering",
+        CE: "Computer Engineering",
+        CP: "Computer Programming",
+        EF: "Economics and Finance"
+      };
+
+      // Team data (final version)
+      const TEAM = [
+        {
+          name: 'Ertuğrul Bakır',
+          role: 'Software Developer',
+          dept: 'ISE',
+          year: '4',
+          email: 'ertugrul.bakir@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/ertu%C4%9Frul-bak%C4%B1r-566833255/',
+          github: 'https://github.com/orgs/PRU-Robotics/people/alpagu25',
+          photo: 'assets/team/ertuğrul.JPG'
+        },
+        {
+          name: 'Elif Nur Yıldız',
+          role: 'Software Developer',
+          dept: 'ISE',
+          year: '4',
+          email: 'elifnur.yildiz@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/elif-nur-yildiz-60762329b/',
+          github: 'https://github.com/orgs/PRU-Robotics/people/elifnuryildiz',
+          photo: 'assets/team/elif.JPG'
+        },
+        {
+          name: 'Abdulkerim Akten',
+          role: 'Software Developer',
+          dept: 'ISE',
+          year: '4',
+          email: 'abdulkerim.akten@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/abdulkerim-akten/',
+          github: 'https://github.com/orgs/PRU-Robotics/people/abdulkerimakten',
+          photo: 'assets/team/kerim.JPG'
+        },
+        {
+          name: 'Erhan Ürkmez',
+          role: 'Team Lead',
+          dept: 'EEE',
+          year: '4',
+          email: 'erhan.urkmez@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/erhan-%C3%BCrkmez-184245269/',
+          github: '#',
+          photo: 'assets/team/erhan.JPG'
+        },
+        {
+          name: 'Ufuk Serdar Polat',
+          role: 'Software Developer',
+          dept: 'ISE',
+          year: '4',
+          email: 'ufukserdar.polat@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/ufuk-serdar-polat-6a7a3a278/',
+          github: 'https://github.com/orgs/PRU-Robotics/people/UfukSerdarPolat',
+          photo: 'assets/team/serdar.JPG'
+        },
+        {
+          name: 'Medine Çelik',
+          role: 'Mechanical Designer',
+          dept: 'NAME',
+          year: '4',
+          email: 'medine.celik@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/medine-%C3%A7elik-618b75259/',
+          github: '#',
+          photo: 'assets/team/medine.JPG'
+        },
+        {
+          name: 'Musa Çiçek',
+          role: 'Electrical and Electronics Engineer',
+          dept: 'EEE',
+          year: '4',
+          email: 'musa.cicek@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/musacck/',
+          github: '#',
+          photo: 'assets/team/musa.JPG'
+        },
+        {
+          name: 'Efe Özyılmaz',
+          role: 'Electrical and Electronics Engineer',
+          dept: 'EEE',
+          year: '3',
+          email: 'efe.ozyilmaz@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/efe-%C3%B6zylmaz-374309287/',
+          github: '#',
+          photo: 'assets/team/efe.JPG'
+        },
+        {
+          name: 'Alper Şal',
+          role: 'Software Developer',
+          dept: 'CE',
+          year: '2',
+          email: 'alper.sal@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/alpershal/',
+          github: 'https://github.com/orgs/PRU-Robotics/people/AlperShal',
+          photo: 'assets/team/alper.JPG'
+        },
+        {
+          name: 'Ahmet Efe Zeytun',
+          role: 'Software Developer',
+          dept: 'CE',
+          year: '2',
+          email: 'ahmetefe.zeytun@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/ahmet-efe-zeytun-691674280/',
+          github: 'https://github.com/orgs/PRU-Robotics/people/Plutoawm',
+          photo: 'assets/team/ahmet.JPG'
+        },
+        {
+          name: 'Sümeyye Çekiç',
+          role: 'Software Developer',
+          dept: 'CP',
+          year: '2',
+          email: 'sumeyye.cekic@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/s%C3%BCmeyye-%C3%A7eki%C3%A7-a55585329/',
+          github: 'https://github.com/orgs/PRU-Robotics/people/sumicekic',
+          photo: 'assets/team/sümeyye.JPG'
+        },
+        {
+          name: 'Eren Erimli',
+          role: 'Mechanical Designer',
+          dept: 'EF',
+          year: '2',
+          email: 'eren.erimli@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/eren-erimli-60a8ab301/',
+          github: '#',
+          photo: 'assets/team/eren.JPG'
+        },
+        {
+          name: 'Arda Recep Kıvanç',
+          role: 'Electrical and Electronics Engineer',
+          dept: 'EEE',
+          year: '2',
+          email: 'ardarecep.kivanc@stu.pirireis.edu.tr',
+          linkedin: 'https://www.linkedin.com/in/arda-recep-k%C4%B1van%C3%A7-a17aa7300/',
+          github: '#',
+          photo: 'assets/team/arda.JPG'
+        }
+      ];
+
+      // Helper to create elements
+      const el = (tag, attrs = {}, children = []) => {
+        const node = document.createElement(tag);
+        Object.entries(attrs).forEach(([k, v]) => {
+          if (k === 'class') node.className = v;
+          else if (k === 'html') node.innerHTML = v;
+          else node.setAttribute(k, v);
+        });
+        children.forEach(c => node.appendChild(c));
+        return node;
+      };
+
+      // Member card template
+      function memberCard(m) {
+        const img = el('img', {
+          class: 'member-avatar',
+          src: m.photo || 'assets/team/avatar.png',
+          alt: `${m.name} photo`,
+          loading: 'lazy'
+        });
+        img.onerror = () => {
+          img.src = 'assets/team/avatar.png';
+        };
+
+        const name = el('h5', { class: 'mb-1 text-center' });
+        name.textContent = m.name;
+
+        // Dept full name
+        const deptFull = DEPT_MAP[m.dept] || m.dept || 'Department';
+
+        const meta = el('div', { class: 'text-muted small mb-2 text-center' });
+        meta.textContent = `${deptFull} • Year ${m.year || '?'}`;
+
+        const role = el('div', { class: 'd-flex justify-content-center mb-3' }, [
+          el('span', {
+            class: 'badge bg-primary-subtle text-primary-emphasis badge-role',
+            html: m.role || 'Member'
+          })
+        ]);
+
+        const mail = m.email
+          ? `<a href="mailto:${m.email}" class="text-decoration-none">${m.email}</a>`
+          : '';
+
+        // CONTACTS: centered + stacked
+        const contacts = el('div', {
+          class: 'd-flex flex-column align-items-center gap-2 mt-2'
+        });
+
+        const emailLine = el('div', { class: 'small text-muted member-email', html: mail });
+        const socials = el('div', { class: 'social d-flex gap-3 justify-content-center' });
+
+        if (m.linkedin && m.linkedin !== '#') {
+          socials.appendChild(
+            el('a', {
+              href: m.linkedin,
+              target: '_blank',
+              class: 'text-muted',
+              'aria-label': 'LinkedIn',
+              title: 'LinkedIn',
+              html: '<i class="bi bi-linkedin"></i>'
+            })
+          );
+        }
+
+        if (m.github && m.github !== '#') {
+          socials.appendChild(
+            el('a', {
+              href: m.github,
+              target: '_blank',
+              class: 'text-muted',
+              'aria-label': 'GitHub',
+              title: 'GitHub',
+              html: '<i class="bi bi-github"></i>'
+            })
+          );
+        }
+
+        contacts.append(emailLine, socials);
+
+        const body = el('div', { class: 'card-body p-3' }, [name, meta, role, contacts]);
+        const card = el('div', { class: 'member-card h-100' }, [img, body]);
+        return el('div', { class: 'col-12 col-sm-6 col-lg-4' }, [card]);
+      }
+
+      // Initial render
+      const grid = document.getElementById('teamGrid');
+      const render = list => {
+        grid.innerHTML = '';
+        list.forEach(m => grid.appendChild(memberCard(m)));
+      };
+      render(TEAM);
+
+      // Role filter map (select option -> role text match)
+      const ROLE_FILTER_MAP = {
+        'Team Lead': ['team lead'],
+        Software: ['software developer'],
+        Electronics: ['electronics engineer'],
+        Mechanics: ['mechanical designer', 'mechanical engineer']
+      };
+
+      // Filters
+      const q = document.getElementById('searchInput');
+      const roleSel = document.getElementById('roleFilter');
+      const yearSel = document.getElementById('yearFilter');
+
+      function applyFilters() {
+        const term = (q.value || '').toLowerCase();
+        const roleLabel = roleSel.value;
+        const year = yearSel.value;
+
+        const filtered = TEAM.filter(m => {
+          const deptFull = (DEPT_MAP[m.dept] || m.dept || '').toLowerCase();
+          const t = `${m.name} ${m.role} ${deptFull} ${m.email}`.toLowerCase();
+          const okTerm = !term || t.includes(term);
+
+          let okRole = true;
+          if (roleLabel) {
+            const keywords = ROLE_FILTER_MAP[roleLabel] || [];
+            const roleText = (m.role || '').toLowerCase();
+
+            if (keywords.length === 0) okRole = roleText.includes(roleLabel.toLowerCase());
+            else okRole = keywords.some(kw => roleText.includes(kw));
+          }
+
+          const okYear = !year || String(m.year) === String(year);
+          return okTerm && okRole && okYear;
+        });
+
+        render(filtered);
+      }
+
+      q.addEventListener('input', applyFilters);
+      roleSel.addEventListener('change', applyFilters);
+      yearSel.addEventListener('change', applyFilters);
+
+      window.addEventListener('load', () => {
+        if (window.AOS) AOS.init({ once: true });
+      });
+    </script>
+  </body>
+</html>

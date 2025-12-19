@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PRU Robotics — Technical Overview</title>
+
+    <link href="assets/logo/favicon.png" rel="icon" />
+
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&family=Raleway:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/node_modules/aos/dist/aos.css" />
+    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+
+    <style>
+      body.index-page {
+        background-color: var(--surface-color);
+      }
+
+      /* ===== Page Hero ===== */
+      .hero-section-new {
+        background-color: var(--background-color);
+        padding: 80px 0 70px;
+        position: relative;
+        border-radius: 20px;
+        margin-top: 30px;
+        margin-bottom: 60px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .hero-section-new .container {
+        max-width: 1280px; /* wider */
+      }
+
+      /* Centered hero text but wider */
+      .hero-content {
+        text-align: center;
+        max-width: 1050px; /* wider for "spread" */
+        margin: 0 auto 18px;
+        padding: 0 10px;
+      }
+
+      .hero-content .eyebrow {
+        font-size: 0.85rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: color-mix(in srgb, var(--default-color), transparent 50%);
+        margin-bottom: 10px;
+      }
+
+      .hero-content h1 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+        line-height: 1.12;
+        color: var(--default-color);
+        margin-bottom: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-content h1 span {
+        color: var(--accent-color);
+      }
+
+      .hero-content p.lead {
+        font-size: 1.05rem;
+        color: color-mix(in srgb, var(--default-color), transparent 15%);
+        line-height: 1.75;
+        max-width: 900px; /* wider paragraph */
+        margin: 0 auto;
+      }
+
+      /* Big centered carousel (less cropping) */
+      .hero-media-new {
+        position: relative;
+        height: 520px;          /* bigger */
+        max-width: 1180px;      /* much wider */
+        margin: 18px auto 0;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+        background: color-mix(in srgb, var(--surface-color), transparent 0%); /* for contain */
+      }
+
+      .hero-media-new .carousel,
+      .hero-media-new .carousel-inner,
+      .hero-media-new .carousel-item {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* IMPORTANT: avoid cropping -> contain */
+      .hero-media-new .carousel-item video,
+      .hero-media-new .carousel-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* change to cover if you WANT cropping */
+        background: color-mix(in srgb, var(--surface-color), transparent 0%);
+      }
+
+      .hero-media-new .carousel-control-prev-icon,
+      .hero-media-new .carousel-control-next-icon {
+        background-color: rgba(0, 0, 0, 0.35);
+        border-radius: 50%;
+        padding: 1rem;
+        background-size: 50%;
+      }
+
+      .hero-media-new .carousel-indicators {
+        margin-bottom: 0.7rem;
+      }
+      .hero-media-new .carousel-indicators button {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.85);
+        opacity: 0.6;
+      }
+      .hero-media-new .carousel-indicators .active {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+
+      /* Hero nav: smaller cards, fit one row */
+      .hero-nav-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 18px;
+        overflow-x: auto; /* if very tight screens */
+        padding: 0 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .hero-nav-grid::-webkit-scrollbar {
+        height: 6px;
+      }
+      .hero-nav-grid::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, var(--default-color), transparent 80%);
+        border-radius: 999px;
+      }
+
+      .hero-nav-btn {
+        flex: 0 0 auto;
+        width: 210px; /* smaller */
+        background: var(--background-color);
+        border: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
+        border-radius: 14px;
+        padding: 10px 12px; /* smaller */
+        text-decoration: none;
+        color: var(--default-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+        white-space: nowrap;
+      }
+      .hero-nav-btn:hover {
+        transform: translateY(-2px);
+        border-color: color-mix(in srgb, var(--accent-color), transparent 55%);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.07);
+      }
+
+      .hero-nav-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .hero-nav-left i {
+        font-size: 1.1rem; /* smaller */
+        color: var(--accent-color);
+        flex-shrink: 0;
+      }
+
+      .hero-nav-meta {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .hero-nav-meta strong {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 0.95rem;
+        line-height: 1.1;
+        margin-bottom: 2px;
+      }
+      .hero-nav-meta span {
+        font-size: 0.78rem;
+        color: color-mix(in srgb, var(--default-color), transparent 35%);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 150px;
+      }
+
+      .hero-nav-btn .chev {
+        font-size: 1rem;
+        color: color-mix(in srgb, var(--default-color), transparent 45%);
+        flex-shrink: 0;
+      }
+
+      /* ===== Sections & Cards ===== */
+      .section-clean {
+        padding: 60px 0;
+        background-color: var(--surface-color);
+      }
+
+      .section-clean .container {
+        max-width: 1200px;
+      }
+
+      .section-title-clean {
+        text-align: left;
+        margin-bottom: 50px;
+      }
+
+      .section-title-clean .section-label {
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: color-mix(in srgb, var(--default-color), transparent 40%);
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .section-title-clean h2 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+        color: var(--default-color);
+        margin-bottom: 0;
+      }
+
+      .section-title-clean p {
+        font-size: 1rem;
+        color: color-mix(in srgb, var(--default-color), transparent 20%);
+        margin-top: 10px;
+        max-width: 760px;
+      }
+
+      .tech-category-card {
+        background-color: var(--background-color);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+      }
+
+      .tech-category-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+      }
+
+      .tech-category-card .card-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .tech-category-card .card-icon {
+        font-size: 1.85rem;
+        color: var(--accent-color);
+        margin-right: 14px;
+      }
+
+      .tech-category-card .card-title {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 1.35rem;
+        color: var(--default-color);
+        margin-bottom: 0;
+      }
+
+      .tech-category-card p.card-description {
+        font-size: 0.95rem;
+        color: color-mix(in srgb, var(--default-color), transparent 15%);
+        line-height: 1.65;
+        margin-bottom: 22px;
+      }
+
+      /* ==============================
+         TECH MEDIA (Responsive + Cross-browser)
+         ============================== */
+      .tech-card-image {
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 18px;
+        width: 100%;
+        background: color-mix(in srgb, var(--surface-color), transparent 0%);
+        aspect-ratio: 16 / 9; /* modern */
+        position: relative;
+      }
+
+      .tech-card-image img,
+      .tech-card-image video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* default behavior */
+        object-position: center;
+        display: block;
+      }
+
+      /* ✅ Use this class to make an image fully visible (no cropping) */
+      .tech-card-image.tech-card-image--contain img,
+      .tech-card-image.tech-card-image--contain video {
+        object-fit: contain;
+        background: #fff;
+        padding: 10px;
+      }
+
+      /* Fallback for browsers without aspect-ratio support */
+      @supports not (aspect-ratio: 1 / 1) {
+        .tech-card-image {
+          aspect-ratio: auto;
+        }
+        .tech-card-image::before {
+          content: "";
+          display: block;
+          padding-top: 56.25%; /* 16:9 */
+        }
+        .tech-card-image img,
+        .tech-card-image video {
+          position: absolute;
+          inset: 0;
+        }
+      }
+
+      .tech-feature-list {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 0;
+      }
+
+      .tech-feature-list li {
+        display: flex;
+        align-items: flex-start;
+        font-size: 0.9rem;
+        color: color-mix(in srgb, var(--default-color), transparent 10%);
+        margin-bottom: 10px;
+      }
+
+      .tech-feature-list li i {
+        color: var(--accent-color);
+        margin-right: 10px;
+        font-size: 1.1rem;
+        line-height: 1;
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+
+      /* BOM cards */
+      #bom .bom-card {
+        background-color: var(--background-color);
+        border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        border-radius: 16px;
+      }
+
+      #bom .bom-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      #bom .bom-card .bom-badge {
+        background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
+        color: var(--accent-color);
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        border-radius: 50px;
+      }
+
+      #bom .bom-card h5 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--default-color);
+        margin-bottom: 8px;
+      }
+
+      #bom .bom-card .spec {
+        font-size: 0.85rem;
+        color: color-mix(in srgb, var(--default-color), transparent 25%);
+      }
+
+      #bom .bom-card .btn-get-started {
+        background-color: var(--accent-color);
+        color: #fff;
+        border-radius: 50px;
+        padding: 8px 16px;
+        font-size: 0.88rem;
+        transition: background-color 0.3s ease;
+      }
+
+      #bom .bom-card .btn-get-started:hover {
+        background-color: color-mix(in srgb, var(--accent-color), black 10%);
+      }
+
+      /* Reset old section padding */
+      .section.tech-detail,
+      .section {
+        padding: 0;
+      }
+
+      @media (max-width: 1199.98px) {
+        .hero-media-new {
+          height: 480px;
+          max-width: 1000px;
+        }
+        .hero-nav-btn {
+          width: 200px;
+        }
+      }
+
+      @media (max-width: 991.98px) {
+        .hero-media-new {
+          height: 420px;
+          max-width: 920px;
+        }
+        .hero-nav-grid {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        .hero-section-new {
+          padding: 60px 0 45px;
+        }
+        .hero-media-new {
+          height: 300px;
+          max-width: 100%;
+        }
+        .section-clean {
+          padding: 40px 0;
+        }
+        .section-title-clean h2 {
+          font-size: 2rem;
+        }
+      }
+
+      /* ==============================
+         TECH PAGE: FIX DOUBLE INDICATORS
+         ============================== */
+      .hero-media-new .carousel-indicators {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        bottom: 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        height: auto !important;
+        gap: 10px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .hero-media-new .carousel-indicators [data-bs-target] {
+        flex: 0 0 auto !important;
+        width: 10px !important;
+        height: 10px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.55) !important;
+        opacity: 1 !important;
+      }
+
+      .hero-media-new .carousel-indicators .active {
+        background: var(--accent-color) !important;
+      }
+
+      .hero-media-new .carousel-indicators button {
+        flex: 0 0 auto !important;
+        width: 10px !important;
+        height: 10px !important;
+        border-radius: 999px !important;
+      }
+    </style>
+  </head>
+
+  <body class="index-page">
+    <header id="header" class="header d-flex align-items-center sticky-top">
+      <div class="container-fluid container-xl position-relative d-flex align-items-center">
+        <a href="/index.html" class="logo d-flex align-items-center me-auto">
+          <img src="assets/logo/logo-yatay.png" alt="Main Logo" />
+        </a>
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="/index.html#about">Home</a></li>
+            <li><a href="/index.html#photos">Photo Gallery</a></li>
+            <li><a href="/teams.html">Teams</a></li>
+            <li><a href="/technical.html" class="active">Technical</a></li>
+            <li><a href="/competitions.html">Competitions</a></li>
+            <li><a href="/sponsors.html">Sponsors</a></li>
+            <li><a href="/index.html#about">About Us</a></li>
+            <li><a href="/index.html#contact">Contact</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="page-title">
+        <div class="container">
+          <h1>Technical Overview</h1>
+          <div class="breadcrumbs">
+            <ol>
+              <li><a href="/index.html">Home</a></li>
+              <li>Technical Overview</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- HERO -->
+      <section class="hero-section-new" id="top" data-aos="fade-up">
+        <div class="container">
+          <div class="hero-content">
+            <div class="eyebrow">PRU Robotics / TALAZ USV</div>
+            <h1>
+              A Modular <span>Autonomous Surface Vehicle</span><br />
+              for Research, Field Testing &amp; Competition
+            </h1>
+            <p class="lead">
+              TALAZ is an autonomous unmanned surface vehicle developed as a robust and scalable platform
+              for autonomous navigation, object detection, and dynamic mission execution in constrained aquatic environments.
+              The system unifies hydrodynamic stability, a ROS 2–driven mission autonomy stack, onboard perception,
+              and fault-tolerant communication—enabling continuous and reliable operation for tasks such as environmental
+              monitoring, data collection, and surveillance.
+            </p>
+          </div>
+
+          <div class="hero-media-new" data-aos="zoom-in" data-aos-delay="80">
+            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+              </div>
+
+      <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="15000">
+                  <video class="d-block w-100" autoplay muted playsinline loop poster="assets/vehicle/poster.jpg">
+                    <source src="assets/talaz-video-main.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <div class="carousel-item" data-bs-interval="15000">
+                  <video class="d-block w-100" autoplay muted playsinline loop poster="assets/printing-poster.jpg">
+                    <source src="assets/talaz2.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/technical/İDA_afiş (1).png" class="d-block w-100" alt="Poster" />
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/technical/hull-cad.jpg" class="d-block w-100" alt="Hull CAD View" />
+                </div>
+              </div>
+
+              <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-nav-grid">
+            <a class="hero-nav-btn" href="#mechanical">
+              <div class="hero-nav-left">
+                <i class="bi bi-gear"></i>
+                <div class="hero-nav-meta">
+                  <strong>Mechanical</strong>
+                  <span>Hull • Stability • Fabrication</span>
+                </div>
+              </div>
+              <i class="bi bi-chevron-right chev"></i>
+            </a>
+
+            <a class="hero-nav-btn" href="#software">
+              <div class="hero-nav-left">
+                <i class="bi bi-code-slash"></i>
+                <div class="hero-nav-meta">
+                  <strong>Software</strong>
+                  <span>ROS 2 • Perception • Interface</span>
+                </div>
+              </div>
+              <i class="bi bi-chevron-right chev"></i>
+            </a>
+
+            <a class="hero-nav-btn" href="#electrical">
+              <div class="hero-nav-left">
+                <i class="bi bi-lightning-charge"></i>
+                <div class="hero-nav-meta">
+                  <strong>Electrical</strong>
+                  <span>Power • ESC • Propulsion</span>
+                </div>
+              </div>
+              <i class="bi bi-chevron-right chev"></i>
+            </a>
+
+            <a class="hero-nav-btn" href="#communication">
+              <div class="hero-nav-left">
+                <i class="bi bi-broadcast"></i>
+                <div class="hero-nav-meta">
+                  <strong>Communication</strong>
+                  <span>MikroTik • RFD900x • Telemetry</span>
+                </div>
+              </div>
+              <i class="bi bi-chevron-right chev"></i>
+            </a>
+
+            <a class="hero-nav-btn" href="#bom">
+              <div class="hero-nav-left">
+                <i class="bi bi-box-seam"></i>
+                <div class="hero-nav-meta">
+                  <strong>Components</strong>
+                  <span>Hardware components list</span>
+                </div>
+              </div>
+              <i class="bi bi-chevron-right chev"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MECHANICAL -->
+<section class="section-clean" id="mechanical">
+        <div class="container">
+          <div class="section-title-clean" data-aos="fade-up">
+            <span class="section-label">Section 1</span>
+            <h2>Mechanical Design & Propulsion</h2>
+            <p>Trimaran platform architecture, carbon fiber structure, and propulsion configuration.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="tech-category-card">
+                <div class="card-header">
+                  <i class="bi bi-bezier2 card-icon"></i>
+                  <h3 class="card-title">Trimaran Hull & Structure</h3>
+                </div>
+
+                <p class="card-description">
+                  Our next-generation vehicle concept features a <strong>trimaran hull form</strong> optimized for low resistance and high stability. The slender center hull minimizes wave-making resistance, while the side hulls (amas) create a wide buoyancy lever for superior initial stability.
+                </p>
+
+                <div class="tech-card-image">
+                  <img src="assets/technical/hull.png" alt="Hull CAD View" />
+                </div>
+
+                <p class="card-description">
+                  <strong>Carbon Fiber Construction:</strong> Selected for its high rigidity-to-weight ratio and corrosion resistance. The modular internal volume includes watertight compartments for batteries and electronics, ensuring easy service access and precise center-of-gravity management.
+                </p>
+
+                <ul class="tech-feature-list">
+                  <li><i class="bi bi-check-circle-fill"></i> <strong>Trimaran Form:</strong> Low resistance, high stability.</li>
+                  <li><i class="bi bi-check-circle-fill"></i> <strong>Structure:</strong> Lightweight carbon fiber composite.</li>
+                  <li><i class="bi bi-check-circle-fill"></i> <strong>Specs:</strong> ~15 cm Draft, ~35 kg Displacement.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+              <div class="tech-category-card">
+                <div class="card-header">
+                  <i class="bi bi-fan card-icon"></i> <h3 class="card-title">Propulsion Mechanics</h3>
+                </div>
+
+                <p class="card-description">
+                  The mechanical propulsion layout is designed to combine rapid cruise capability with precise lateral maneuvering. The thruster configuration is physically integrated into the hull to maximize control authority.
+                </p>
+
+                <div class="tech-card-image">
+                  <video 
+                    autoplay muted playsinline loop 
+                    poster="assets/printing-poster.jpg"
+                    style="width: 100%; height: 100%; object-fit: cover; background: url('assets/printing-poster.jpg') center center / cover no-repeat;">
+                    <source src="assets/talaz2.mp4" type="video/mp4" />
+                  </video>
+                </div>
+
+                <h6 class="fw-bold mb-2" style="color: var(--default-color);">Thruster Configuration:</h6>
+                <p class="card-description mb-2">
+                  <strong>Lateral (Blue Robotics T200):</strong> Mounted at the bow and stern for high-precision docking and rotation. Capable of delivering up to <strong>6.7 kgf</strong> of thrust at peak load.
+                </p>
+                <p class="card-description">
+                  <strong>Main Drive (Blue Robotics T500):</strong> The primary forward propulsion units. Designed for speed, generating up to <strong>16.1 kgf</strong> of thrust per unit, enabling high-speed transit and dynamic positioning in strong currents.
+                </p>
+
+                <ul class="tech-feature-list mt-3">
+                  <li><i class="bi bi-check-circle-fill"></i> <strong>Hybrid Layout:</strong> Combines T200 (Precision) and T500 (Power).</li>
+                  <li><i class="bi bi-check-circle-fill"></i> <strong>Performance:</strong> High thrust-to-weight ratio for agile response.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- SOFTWARE -->
+      <section class="section-clean" id="software">
+        <div class="container">
+          <div class="section-title-clean" data-aos="fade-up">
+            <span class="section-label">Section 2</span>
+            <h2>Software Architecture</h2>
+            <p>ROS 2, autonomy, perception, operator interface, and simulation infrastructure.</p>
+          </div>
+
+          <div class="row g-4">
+            <!-- ROS 2 -->
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="tech-category-card">
+                <div class="card-header">
+                  <i class="bi bi-code-slash card-icon"></i>
+                  <h3 class="card-title">ROS 2 Architecture, Path Planning &amp; Mission Algorithms</h3>
+                </div>
+
+                <p class="card-description">
+                  Our ROS 2 (Humble) software stack runs on the NVIDIA Jetson Orin Nano Super and is primarily developed in Python.
+                  The system continuously acquires sensor data, processes and logs information in parallel, and executes
+                  mission-level decision making. Based on real-time and recorded inputs, the autonomy layer performs
+                  path planning and triggers actions according to mission requirements.
+                </p>
+
+                <div class="tech-card-image">
+                  <img src="assets/technical/ros-graph-new.png" alt="ROS 2 Node Graph" />
+                </div>
+
+                <ul class="tech-feature-list">
+                  <li><i class="bi bi-check-circle-fill"></i> ROS 2 Humble–based modular autonomy architecture</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Parallel sensor processing, logging, and mission execution</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Path planning and mission logic running on Jetson Orin Nano</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- VISION -->
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+              <div class="tech-category-card">
+                <div class="card-header">
+                  <i class="bi bi-camera-video card-icon"></i>
+                  <h3 class="card-title">Perception &amp; Vision</h3>
+                </div>
+
+                <p class="card-description">
+                  The ZED 2i stereo camera provides synchronized RGB and depth information for buoy and obstacle detection.
+                  Depth maps and semantic detections are converted into local cost representations that support safe navigation
+                  in structured waterways and competition environments.
+                </p>
+
+                <div class="tech-card-image">
+                  <img src="assets/technical/perception.jpeg" alt="Buoy Detection View" />
+                </div>
+
+                <ul class="tech-feature-list">
+                  <li><i class="bi bi-check-circle-fill"></i> Real-time RGB + depth from ZED 2i stereo camera</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Buoy, obstacle, and marker detection using computer vision pipelines</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Depth-aware risk mapping for navigation and mission logic</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- INTERFACE -->
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="tech-category-card">
+                <div class="card-header">
+                  <i class="bi bi-display card-icon"></i>
+                  <h3 class="card-title">Web-Based Control &amp; Monitoring Interface</h3>
+                </div>
+
+                <p class="card-description">
+                  The control and monitoring interface runs on the NVIDIA Jetson onboard computer and is accessible through a standard
+                  web browser. Developed using HTML, CSS, and JavaScript, it provides real-time visualization of telemetry, mission
+                  status, and perception outputs via WebSocket-based communication.
+                </p>
+
+                <div class="tech-card-image">
+                  <img src="assets/technical/dashboard.jpeg" alt="Operator Dashboard" />
+                </div>
+
+                <div class="tech-card-image">
+                  <img src="assets/technical/mission-map.jpeg" alt="Mission Map and Route Tracking" />
+                </div>
+
+                <ul class="tech-feature-list">
+                  <li><i class="bi bi-check-circle-fill"></i> Runs on Jetson Orin Nano, accessible via web browser</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Real-time telemetry and mission data via WebSocket</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Integrated live camera feed and map-based route tracking</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Extensible architecture for future control and sensor visualizations</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- SIMULATION -->
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+              <div class="tech-category-card">
+                <div class="card-header">
+                  <i class="bi bi-globe card-icon"></i>
+                  <h3 class="card-title">Simulation (Gazebo)</h3>
+                </div>
+
+                <p class="card-description">
+                  This simulation framework is designed to test and validate stereo camera–based
+                  perception and object detection algorithms developed for the unmanned surface vehicle (USV)
+                  within the Gazebo simulation environment.
+                  <br /><br />
+                  A virtual stereo camera integrated into the simulated vehicle provides synchronized image
+                  streams, which are acquired through the ROS&nbsp;2–Gazebo interface and processed using a
+                  Python-based computer vision pipeline.
+                  <br /><br />
+                  The developed object detection models are executed on simulated image data to identify
+                  obstacles and mission-related objects. Depth and distance information extracted from
+                  stereo imagery are utilized to estimate the relative positions of detected objects in the
+                  environment.
+                  <br /><br />
+                  This simulation infrastructure enables safe and repeatable testing of algorithms under
+                  different environmental and mission scenarios before deployment on real hardware, allowing
+                  performance evaluation and observation of failure cases without physical risk.
+                </p>
+
+                <div class="tech-card-image">
+                  <img src="assets/technical/gazebo-world.JPG" alt="Gazebo USV World" />
+                </div>
+
+                <ul class="tech-feature-list">
+                  <li><i class="bi bi-check-circle-fill"></i> Synchronized image streaming via a virtual stereo camera in Gazebo</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Real-time image data transfer through ROS&nbsp;2 integration</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Integration of Python-based object detection algorithms</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Depth and distance estimation from stereo imagery</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Pre-deployment validation of perception algorithms and software components</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Repeatable testing under diverse mission scenarios and environmental conditions</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ELECTRICAL -->
+      <section class="section-clean" id="electrical">
+        <div class="container">
+          <div class="section-title-clean" data-aos="fade-up">
+            <span class="section-label">Section 3</span>
+            <h2>Electrical: Propulsion &amp; Power</h2>
+            <p>High-current propulsion and separated power domains for reliability.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+              <div class="tech-category-card">
+                <div class="card-header">
+                  <i class="bi bi-lightning-charge card-icon"></i>
+                  <h3 class="card-title">Power Distribution &amp; Propulsion Layout</h3>
+                </div>
+
+                <div class="row g-4">
+                  <div class="col-lg-6">
+                    <p class="card-description">
+                      TALAZ uses Blue Robotics T200 and T500 thrusters to generate precise differential thrust. This configuration enables
+                      low-speed maneuverability around docks, gates, and buoy fields while also supporting higher-speed transits when required.
+                      Propulsion and compute subsystems are powered by separated battery banks to increase reliability and reduce electrical noise.
+                    </p>
+
+                    <ul class="tech-feature-list">
+                      <li><i class="bi bi-check-circle-fill"></i> Multiple thrusters driven by dedicated ESCs for fine control</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Independent propulsion battery bank sized for peak current draw</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Isolated low-voltage domain for compute, navigation, and networking</li>
+                    </ul>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="tech-card-image" style="margin-bottom: 15px">
+                      <img src="assets/technical/electric.png" alt="Power Distribution Diagram" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMMUNICATION -->
+      <section class="section-clean" id="communication">
+        <div class="container">
+          <div class="section-title-clean" data-aos="fade-up">
+            <span class="section-label">Section 4</span>
+            <h2>Communication</h2>
+            <p>High-speed links, long-range telemetry, and fault-tolerant communication.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+              <div class="tech-category-card">
+                <div class="card-header">
+                  <i class="bi bi-broadcast card-icon"></i>
+                  <h3 class="card-title">Communication Architecture</h3>
+                </div>
+
+                <div class="row g-4">
+                  <div class="col-lg-6">
+                    <p class="card-description">
+                      The communication system separates high-bandwidth streams from mission-critical telemetry.
+                      MikroTik Metal 52AC access points provide high-speed connectivity for bandwidth-intensive but non-critical data
+                      such as video streams. For long-range and mission-critical communication—including GPS and telemetry—RFD900x
+                      radio modules are used to ensure reliable operation under degraded link conditions.
+                    </p>
+
+                    <ul class="tech-feature-list">
+                      <li><i class="bi bi-check-circle-fill"></i> High-speed 5 GHz communication via MikroTik Metal 52AC</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Long-range and mission-critical telemetry via RFD900x</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Separated channels for reliability and fault tolerance</li>
+                    </ul>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <!-- ✅ ONLY THIS IMAGE: fully visible (no cropping) -->
+                    <div class="tech-card-image tech-card-image--contain">
+                      <img src="assets/technical/haberlesme.jpg" alt="Communication Topology" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOM -->
+      <section class="section-clean" id="bom">
+        <div class="container">
+          <div class="section-title-clean" data-aos="fade-up">
+            <span class="section-label">Section 5</span>
+            <h2>Components</h2>
+            <p>Key components used on the TALAZ USV platform.</p>
+          </div>
+
+          <div class="row g-4" id="bomGrid" data-aos="fade-up" data-aos-delay="100"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div class="container footer-top">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-4 footer-about">
+            <a href="/index.html" class="logo d-flex align-items-center">
+              <img src="assets/logo/logo-yatay.png" alt="Second Logo" />
+            </a>
+            <div class="footer-contact pt-3">
+              <p>Postane, Eflatun St. No:8</p>
+              <p>34940 Tuzla / Istanbul</p>
+              <p>
+                <strong>Email: </strong>
+                <a href="mailto:robot-kulubu@pirireis.edu.tr">robot-kulubu@pirireis.edu.tr</a>
+              </p>
+            </div>
+            <div class="social-links d-flex mt-4">
+              <a href="https://www.instagram.com/pruroboticss/" target="_blank"><i class="bi bi-instagram"></i></a>
+              <a href="https://www.linkedin.com/company/pru-robotics/" target="_blank"><i class="bi bi-linkedin"></i></a>
+              <a href="https://github.com/PRU-Robotics" target="_blank"><i class="bi bi-github"></i></a>
+              <a href="https://www.youtube.com/@prurobotics9481" target="_blank"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-4 footer-links">
+            <h4>Quick Access</h4>
+            <ul>
+              <li><a href="/index.html">Home</a></li>
+              <li><a href="/index.html#photos">Photo Gallery</a></li>
+              <li><a href="/teams.html">Teams</a></li>
+              <li><a href="/technical.html">Technical</a></li>
+              <li><a href="/index.html#about">About Us</a></li>
+              <li><a href="/index.html#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-4 footer-links">
+            <h4>Our Teams Community</h4>
+            <ul>
+              <li><a href="https://github.com/PRU-Robotics" target="_blank">PRU USV Team</a></li>
+              <li><a href="https://www.instagram.com/pruroboticss/" target="_blank">Axiolite–TENGIZ Team</a></li>
+              <li><a href="https://www.linkedin.com/company/pru-robotics/" target="_blank">Test Team</a></li>
+              <li><a href="https://www.instagram.com/pruroboticss/" target="_blank">Social Media Team</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="container copyright text-center mt-4">
+        <p>
+          <span>Copyright © 2025</span>
+          <strong class="px-1 sitename">PRU Robotics</strong>
+          <span>All rights reserved.</span>
+        </p>
+      </div>
+    </footer>
+
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <div id="preloader"></div>
+
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/node_modules/aos/dist/aos.js"></script>
+    <script type="module" src="/src/js/main.js"></script>
+
+<script>
+      AOS.init({ duration: 700, once: true });
+
+      // === VİDEO RESETLEME (Sadece Slayt Geçişi İçin) ===
+      const carousel = document.getElementById('heroCarousel');
+      if (carousel) {
+        carousel.addEventListener('slid.bs.carousel', function (e) {
+          const video = e.relatedTarget.querySelector('video');
+          if (video) {
+            video.currentTime = 0;
+            video.play();
+          }
+        });
+      }
+
+      // Smooth scroll for in-page links
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const targetId = link.getAttribute("href");
+          if (targetId && targetId.length > 1) {
+            const target = document.querySelector(targetId);
+            if (target) {
+              e.preventDefault();
+              const headerOffset = 80;
+              const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+              const offsetPosition = elementPosition - headerOffset;
+              window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+            }
+          }
+        });
+      });
+
+      // Bill of Materials (BOM)
+      const BOM = [
+        { name: "ZED 2i Stereo Camera", qty: 1, category: "Sensors", link: "https://www.stereolabs.com/zed-2i/", specs: "Stereo depth + integrated IMU" },
+        { name: "T200 Thruster", qty: 6, category: "Propulsion", link: "https://bluerobotics.com/", specs: "Electric thrusters for fine control" },
+        { name: "T500 Thruster", qty: 3, category: "Propulsion", link: "https://bluerobotics.com/", specs: "High-thrust units for main propulsion" },
+        { name: "T500 ESC", qty: 6, category: "Propulsion", link: "https://bluerobotics.com/", specs: "Matched speed controllers" },
+        { name: "T200 ESC", qty: 4, category: "Propulsion", link: "https://bluerobotics.com/", specs: "Matched speed controllers" },
+        { name: "NVIDIA Jetson Orin Nano Super Dev Kit", qty: 1, category: "Compute", link: "https://developer.nvidia.com/embedded", specs: "Onboard GPU compute for ROS 2 and vision" },
+        { name: "Pixhawk V6X Autopilot", qty: 1, category: "Control", link: "https://holybro.com/", specs: "Autopilot adapted for USV use" },
+        { name: "HERE4 Multiband RTK GNSS", qty: 1, category: "Navigation", link: "https://www.cubepilot.org/", specs: "Centimeter-level GNSS positioning" },
+        { name: "MikroTik RBMetalG-52SHPacn AP", qty: 2, category: "Networking", link: "https://mikrotik.com/", specs: "5 GHz high-power radios (boat ↔ shore)" }
+      ];
+
+      const ICONS = {
+        Sensors: "bi-camera-video",
+        Fabrication: "bi-printer",
+        Propulsion: "bi-water",
+        Compute: "bi-cpu",
+        Networking: "bi-wifi",
+        Control: "bi-joystick",
+        Navigation: "bi-geo-alt"
+      };
+
+      const bomGrid = document.getElementById("bomGrid");
+      if (bomGrid) {
+        BOM.forEach((item) => {
+          const col = document.createElement("div");
+          col.className = "col-12 col-sm-6 col-lg-4";
+          col.innerHTML = `
+            <div class="bom-card p-3 h-100 d-flex flex-column">
+              <div class="d-flex align-items-start justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi ${ICONS[item.category] || "bi-box"}"></i>
+                  <span class="cat-chip">${item.category}</span>
+                </div>
+                <span class="badge bom-badge">x${item.qty}</span>
+              </div>
+              <h5 class="mb-1">${item.name}</h5>
+              <div class="spec mb-3">${item.specs || ""}</div>
+              <div class="mt-auto">
+                ${item.link ? `<a href="${item.link}" target="_blank" class="btn btn-sm btn-get-started">Details</a>` : ""}
+              </div>
+            </div>`;
+          bomGrid.appendChild(col);
+        });
+      }
+    </script>
+  </body>
+</html>

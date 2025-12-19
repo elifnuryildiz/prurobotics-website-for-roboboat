@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    
+    <title>PRU Robotics</title>
+    
+    <meta name="description" content="PRU Robotics | Piri Reis University Robot Club Since 2016!">
+    <meta name="keywords" content="">
+
+    <!-- Favicons -->
+    <link href="assets/logo/favicon.png" rel="icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- CSS Library Files -->
+    <link href="/src/css/main.css" rel="stylesheet"><!-- Tek global dosyan -->
+    <link rel="stylesheet" href="/node_modules/aos/dist/aos.css"><!-- AOS -->
+    <link rel="stylesheet" href="/node_modules/swiper/swiper-bundle.min.css"><!-- Swiper -->
+    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css"><!-- Bootstrap -->
+    <link rel="stylesheet" href="/node_modules/bootstrap-icons/font/bootstrap-icons.css"><!-- Bootstrap Icons -->
+
+    <!-- INDEX PAGE-ONLY CSS (scoped with body.index-page) -->
+    <style>
+      /* ====== INDEX PAGE ONLY ====== */
+
+      /* Hero */
+      body.index-page .hero{ padding:0; }
+      body.index-page .hero .carousel{
+        width:100%; min-height:calc(100vh - 90px); padding:0; margin:0; background:var(--background-color); position:relative;
+      }
+      @media (max-width:1200px){
+        body.index-page .hero .carousel{ min-height:calc(100vh - 66px); }
+      }
+      body.index-page .hero img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
+      body.index-page .hero .carousel-item{ position:absolute; inset:0; background-size:cover; background-position:center; background-repeat:no-repeat; overflow:hidden; }
+      body.index-page .hero .carousel-item:before{
+        content:""; background:color-mix(in srgb, var(--background-color), transparent 50%); position:absolute; inset:0; z-index:2;
+      }
+      body.index-page .hero .carousel-container{
+        position:absolute; inset:90px 64px 64px 64px; display:flex; justify-content:center; align-items:center; flex-direction:column; z-index:3;
+      }
+      body.index-page .hero h2{ margin-bottom:30px; font-size:45px; font-weight:700; animation: fadeInDown 1s both; }
+      body.index-page .hero .third{ font-size:40px; }
+      @media (max-width:768px){
+        body.index-page .hero h2{ font-size:30px; }
+        body.index-page .hero .third{ font-size:25px; }
+      }
+      body.index-page .hero p{ text-align:center; animation: fadeInDown 1s both .2s; }
+      @media (min-width:1024px){
+        body.index-page .hero h2, body.index-page .hero p{ max-width:60%; }
+      }
+      body.index-page .hero .btn-get-started{
+        color:var(--contrast-color); background:var(--accent-color);
+        font-family:var(--heading-font); font-weight:500; font-size:15px; letter-spacing:1px;
+        display:inline-block; padding:8px 32px; border-radius:4px; transition:.5s; margin:10px; animation: fadeInUp 1s both .4s;
+      }
+      body.index-page .hero .btn-get-started:hover{ background: color-mix(in srgb, var(--accent-color), transparent 20%); }
+      body.index-page .hero .carousel-control-prev, 
+      body.index-page .hero .carousel-control-next{ width:10%; transition:.3s; opacity:.5; }
+      body.index-page .hero .carousel-control-prev:focus,
+      body.index-page .hero .carousel-control-next:focus{ opacity:.5; }
+      body.index-page .hero .carousel-control-prev:hover, 
+      body.index-page .hero .carousel-control-next:hover{ opacity:.9; }
+      @media (min-width:1024px){
+        body.index-page .hero .carousel-control-prev, 
+        body.index-page .hero .carousel-control-next{ width:5%; }
+      }
+      body.index-page .hero .carousel-control-next-icon, 
+      body.index-page .hero .carousel-control-prev-icon{ font-size:32px; line-height:1; }
+      body.index-page .hero .carousel-indicators{ list-style:none; }
+      body.index-page .hero .carousel-indicators li{ cursor:pointer; }
+      @keyframes fadeInUp{ from{ opacity:0; transform:translate3d(0,100%,0);} to{ opacity:1; transform:translate3d(0,0,0);} }
+      @keyframes fadeInDown{ from{ opacity:0; transform:translate3d(0,-100%,0);} to{ opacity:1; transform:translate3d(0,0,0);} }
+
+      /* About */
+      body.index-page .about ul{ list-style:none; padding:0; }
+      body.index-page .about ul li{ padding-bottom:5px; display:flex; align-items:center; }
+      body.index-page .about ul i{ font-size:20px; padding-right:4px; color:var(--accent-color); }
+      body.index-page .about img{ transition:.3s; }
+      body.index-page .about img:hover{ transform: scale(1.1); }
+
+      /* Clients */
+      body.index-page .clients{ padding:20px 0; }
+      body.index-page .clients .client-logo{ display:flex; justify-content:center; align-items:center; overflow:hidden; }
+      body.index-page .clients .client-logo img{
+        padding:20px 40px; max-width:120%; transition:.3s; opacity:.5; filter:grayscale(100);
+      }
+      body.index-page .clients .client-logo img:hover{ filter:none; opacity:1; }
+      @media (max-width:640px){ body.index-page .clients .client-logo img{ padding:20px; } }
+
+      /* Services (Our Teams Community) */
+      body.index-page .services .service-item{
+        background:var(--surface-color); padding:30px;
+        border:1px solid color-mix(in srgb, var(--default-color), transparent 85%); transition:.3s;
+      }
+      body.index-page .services .service-item .icon{ font-size:36px; line-height:0; margin-right:30px; color:var(--accent-color); }
+      body.index-page .services .service-item .title{ font-weight:700; margin-bottom:15px; font-size:20px; }
+      body.index-page .services .service-item .title a{ color:var(--heading-color); }
+      body.index-page .services .service-item .description{ line-height:24px; font-size:14px; margin:0; }
+      body.index-page .services .service-item:hover{ border-color:var(--accent-color); }
+      body.index-page .services .service-item:hover .title a{ color:var(--accent-color); }
+
+      /* Portfolio (Photo Gallery) */
+      body.index-page .portfolio .portfolio-filters{
+        padding:0; margin:0 auto 20px auto; list-style:none; text-align:center;
+      }
+      body.index-page .portfolio .portfolio-filters li{
+        cursor:pointer; display:inline-block; padding:8px 20px; font-size:15px; font-weight:500;
+        line-height:1; margin:0 0 5px 0; border-radius:4px; transition:all .3s ease-in-out; font-family:var(--heading-font);
+      }
+      body.index-page .portfolio .portfolio-filters li:hover,
+      body.index-page .portfolio .portfolio-filters li.filter-active{ color:var(--contrast-color); background:var(--accent-color); }
+      @media (max-width:575px){ body.index-page .portfolio .portfolio-filters li{ font-size:14px; margin:0 0 10px 0; } }
+
+      body.index-page .portfolio .portfolio-item{ position:relative; overflow:hidden; }
+      body.index-page .portfolio .portfolio-item .portfolio-info{
+        opacity:0; position:absolute; left:12px; right:12px; bottom:-100%; z-index:3; transition:all .5s ease-in-out;
+        background: color-mix(in srgb, var(--surface-color), transparent 10%); padding:15px;
+      }
+      body.index-page .portfolio .portfolio-item .portfolio-info h4{ font-size:18px; font-weight:600; padding-right:50px; }
+      body.index-page .portfolio .portfolio-item .portfolio-info p{
+        color:color-mix(in srgb, var(--default-color), transparent 30%); font-size:14px; margin:0; padding-right:50px;
+      }
+      body.index-page .portfolio .portfolio-item .portfolio-info .preview-link,
+      body.index-page .portfolio .portfolio-item .portfolio-info .details-link{
+        position:absolute; right:20px; font-size:24px; top:calc(50% - 14px); color:color-mix(in srgb, var(--default-color), transparent 30%);
+        transition:.3s; line-height:0;
+      }
+      body.index-page .portfolio .portfolio-item .portfolio-info .details-link{ right:14px; font-size:28px; }
+      body.index-page .portfolio .portfolio-item .portfolio-info .preview-link:hover,
+      body.index-page .portfolio .portfolio-item .portfolio-info .details-link:hover{ color:var(--accent-color); }
+      body.index-page .portfolio .portfolio-item:hover .portfolio-info{ opacity:1; bottom:0; }
+
+      /* Contact */
+      body.index-page .contact .info-item + .info-item{ margin-top:40px; }
+      body.index-page .contact .info-item i{
+        color:var(--contrast-color); background:var(--accent-color); font-size:20px; width:44px; height:44px;
+        display:flex; justify-content:center; align-items:center; border-radius:4px; transition:all .3s; margin-right:15px;
+      }
+      body.index-page .contact .info-item h3{ padding:0; font-size:18px; font-weight:700; margin-bottom:5px; text-align:start; }
+      body.index-page .contact .info-item p{ padding:0; margin-bottom:0; font-size:14px; }
+      body.index-page .contact .info-item p a{ color:black; }
+
+      /* ====== /INDEX PAGE ONLY ====== */
+    </style>
+  </head>
+
+  <body class="index-page">
+    <header id="header" class="header d-flex align-items-center sticky-top">
+      <div class="container-fluid container-xl position-relative d-flex align-items-center">
+        <a href="index.html" class="logo d-flex align-items-center me-auto">
+          <img src="assets/logo/logo-yatay.png" alt="Main Logo">
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#photos">Photo Gallery</a></li>
+            <li><a href="/teams.html">Teams</a></li>
+            <li><a href="/technical.html">Technical</a></li>
+            <li><a href="/competitions.html">Competitions</a></li>
+            <li><a href="/sponsors.html">Sponsors</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Hero Section / Swiper -->
+      <section id="home" class="hero section dark-background">
+        <div id="hero-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="false">
+          <div class="carousel-item active">
+            <img src="assets/photo-gallery/njord25-2.jpg" alt="">
+            <div class="carousel-container">
+              <h2>Piri Reis University Robot Club: PRU Robotics!</h2>
+              <a href="https://github.com/PRU-Robotics" class="btn-get-started" target="_blank" >GitHub</a>
+            </div>
+          </div><!-- End Carousel Item -->
+
+          <div class="carousel-item">
+            <img src="assets/photo-gallery/njord25-1.jpg" alt="">
+            <div class="carousel-container">
+              <h2>NJORD Challenge 2025</h2>
+            </div>
+          </div><!-- End Carousel Item -->
+
+          <div class="carousel-item">
+            <img src="assets/photo-gallery/talaz-yakın2.jpg" alt="">
+            <div class="carousel-container">
+              <h2 class="third">PRU İDA-TALAZ</h2>
+            </div>
+          </div><!-- End Carousel Item -->
+
+          <a class="carousel-control-prev" href="#hero-carousel" role="button" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
+          </a>
+          <a class="carousel-control-next" href="#hero-carousel" role="button" data-bs-slide="next">
+            <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
+          </a>
+          <ol class="carousel-indicators"></ol>
+        </div>
+      </section><!-- /Hero Section -->
+
+      <!-- About Section -->
+      <section id="about" class="about section">
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About Us</h2>
+        <p>Get to Know PRU Robotics!</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+            <p>
+              Founded in 2016, PRU Robotics is one of the longest-running and most active student clubs at Piri Reis University. 
+              Our mission is to encourage <strong>a strong culture of innovation, research and institutional memory</strong>  in robotics and autonomous systems.
+            </p>
+            <p>
+              As part of our commitment to transparency and collaboration, we organize our projects and codebases under the 
+              <strong><a href="https://github.com/PRU-Robotics" target="_blank">PRU Robotics GitHub Organization</a></strong>, where we proudly embrace open-source development.
+            </p>
+            <ul>
+              <li><i class="bi bi-check2-circle"></i> <span>Participating in <strong>national and international robotics competitions.</strong></span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>Developing <strong>autonomous surface, underwater and aerial vehicles.</strong></span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>Encouraging <strong>teamwork, innovation, and hands-on engineering experience.</strong></span></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200" style="text-align: center;">
+            <p>
+              Want to contribute or collaborate with us? Reach out — we’re always open to new challenges and ideas!
+            </p>
+            <p>
+              Our teams continues to represent <strong>Piri Reis University</strong> in high-level competitions such as <strong>TEKNOFEST</strong> and <strong>NJORD Challenge</strong> develops real-world robotics solutions driven by student passion and dedication.
+            </p>
+            <img src="/assets/logo/pru-logo.png" alt="Piri Reis University Logo" style="max-width: 110px; margin: 10px;">
+            <img src="/assets/logo/pru-robotics.png" alt="PRU Robotics Logo" style="max-width: 150px; margin: 10px;">
+            <img src="/assets/logo/axiolite-logo.png" alt="Axiolite Logo" style="max-width: 150px; margin: 10px;">
+            <img src="/assets/logo/pru-ida.png" alt="İDA Project Logo" style="max-width: 110px; margin: 10px;">
+          </div>
+        </div>
+      </div>
+    </section><!-- /About Section -->
+
+      <!-- Clients Section -->
+      <section id="clients" class="clients section light-background">
+        <div class="container"></div>
+      </section><!-- /Clients Section -->
+
+      <!-- Services Section -->
+      <section id="teams" class="services section">
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Our Teams Community</h2>
+          <p>Meet Our Teams!<br></p>
+        </div><!-- End Section Title -->
+
+        <div class="container">
+          <div class="row gy-4">
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="service-item d-flex position-relative h-100">
+                <i class="bi bi-robot icon flex-shrink-0"></i>
+                <div>
+                  <h4 class="title"><a href="#" class="stretched-link">PRU-İDA Team</a></h4>
+                  <p class="description">
+                  Our <strong>PRU-İDA Team</strong> Team develops Autonomous/Unmanned Surface systems by blending creativity with <strong>technical skills</strong>, 
+                  actively participates in <strong>four TÜBİTAK BAP projects</strong> on aerial and maritime vehicles and brings together students from various disciplines in a <strong>collaborative environment</strong>.
+                  </p>
+                </div>
+              </div>
+            </div><!-- End Service Item -->
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+              <div class="service-item d-flex position-relative h-100">
+                <i class="bi bi-gear icon flex-shrink-0"></i>
+                <div>
+                  <h4 class="title"><a href="#" class="stretched-link">Axiolite-TENGİZ Team </a></h4>
+                  <p class="description">
+                    As a part of the PRU Robotics, team develops <strong>Autonomous/Unmanned Underwater Vehicles</strong>. 
+                    Through <strong>three TÜBİTAK BAP projects</strong> contributes to underwater research and exploration. 
+                    The team blends <strong>academic knowledge with practical experience</strong>, uniting students from various disciplines.
+                </div>
+              </div>
+            </div><!-- End Service Item -->
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+              <div class="service-item d-flex position-relative h-100">
+                <i class="bi bi-tools icon flex-shrink-0"></i>
+                <div>
+                  <h4 class="title"><a href="#" class="stretched-link">Test Team</a></h4>
+                  <p class="description">
+                    The <strong>Test Team</strong> performs various tests to ensure that projects work <strong>correctly and reliably</strong>. 
+                    Each member contributes by <strong>identifying errors</strong> and supporting improvement in different areas. 
+                    With a focus on <strong>continuous learning and development</strong>, the team helps ensure project success.</p>
+                </div>
+              </div>
+            </div><!-- End Service Item -->
+
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+              <div class="service-item d-flex position-relative h-100">
+                <i class="bi bi-camera-fill icon flex-shrink-0"></i>
+                <div>
+                  <h4 class="title"><a href="#" class="stretched-link">Social Media Team</a></h4>
+                  <p class="description">
+                    The <strong>Social Media Team</strong> manages the <strong>promotion</strong> of the club and projects on social media platforms. 
+                    They <strong>create content</strong> and engage with followers to boost project visibility. 
+                    By sharing the club’s events and achievements, they help reach a <strong>wider audience</strong>.
+                  </p>
+                </div>
+              </div>
+            </div><!-- End Service Item -->
+          </div>
+        </div>
+      </section><!-- /Services Section -->
+
+      <!-- Clients Section -->
+      <section id="clients" class="clients section light-background">
+        <div class="container"></div>
+      </section><!-- /Clients Section -->
+
+      <!-- Photo Gallery Section -->
+      <section id="photos" class="portfolio section">
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Photo Gallery</h2>
+          <p>So far...</p>
+        </div><!-- End Section Title -->
+
+        <!-- Bu section, fotoğraf ve kategoriler arttıkça ayrı bir sayfada daha kapsamlı geliştirilebilir. -->
+        <div class="container">
+          <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+            <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+              <li data-filter="*" class="filter-active">All</li>
+              <li data-filter=".filter-prj">Project Workshop Days</li>
+              <li data-filter=".filter-act">Our Activities</li>
+            </ul><!-- End Photo Gallery Filters -->
+
+            <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-act">
+                <img src="assets/photo-gallery/act-1.png" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Meeting with our Rector Prof. Dr. Nafiz ARICA</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-prj">
+                <img src="assets/photo-gallery/prj-1.png" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>A Special Visit from Turhan SOYASLAN</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-act">
+                <img src="assets/photo-gallery/act-7.jpeg" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Nida Emin KİRİŞÇİ x PRU Robotics</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-act">
+                <img src="assets/photo-gallery/act-11.jpg" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Oben Enes Sucu x PRU Robotics</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-act">
+                <img src="assets/photo-gallery/act-12.jpg" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Oben Enes Sucu x PRU Robotics</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-prj">
+                <img src="assets/photo-gallery/act-13.jpg" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Sustainable Development Meeting</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-prj">
+                <img src="assets/photo-gallery/act-14.jpg" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Highlight from the Workshop</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-prj">
+                <img src="assets/photo-gallery/act-9.jpg" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Highlights from the Workshop</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-act">
+                <img src="assets/photo-gallery/act-2.png" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Club Orientation Days</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-prj">
+                <img src="assets/photo-gallery/prj-2.jpeg" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Working</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-act">
+                <img src="assets/photo-gallery/act-6.jpeg" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Introducing Our Club to New Students!</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-act">
+                <img src="assets/photo-gallery/act-3.png" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Our Visit to TUSAŞ</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-prj">
+                <img src="assets/photo-gallery/prj-3.png" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>A Visit from our Rector Prof. Dr. Nafiz ARICA</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+            
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-act">
+                <img src="assets/photo-gallery/act-8.jpeg" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Early days from our activities</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-act">
+                <img src="assets/photo-gallery/act-4.png" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>A Special Visit to Akım Metal R&D Center</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+
+              <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-act">
+                <img src="assets/photo-gallery/act-5.png" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Presentation Meeting with our Rector Prof. Dr. Nafiz ARICA</h4>
+                </div>
+              </div><!-- End Photo Gallery Item -->
+
+            </div><!-- End Photo Gallery Container -->
+          </div>
+        </div>
+      </section><!-- End Photo Gallery Section -->
+    </main>
+
+    <footer id="contact" class="footer dark-background">
+      <div class="container footer-top">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-4 footer-about">
+            <a href="index.html" class="logo d-flex align-items-center">
+              <img src="assets/logo/logo-yatay.png" alt="Second Logo">
+            </a>
+            <div class="footer-contact pt-3">
+              <p>Postane, Eflatun Sk. No:8</p>
+              <p>34940 Tuzla/Istanbul</p>
+              <!-- <p class="mt-3"><a href=""><strong>Phone:</strong> </a></p> -->
+              <p><a href="mailto:robot-kulubu@pirireis.edu.tr"><strong>Email: robot-kulubu@pirireis.edu.tr</a></strong></p>
+            </div>
+            <div class="social-links d-flex mt-4">
+              <!-- <p>PRU Robotics * Piri Reis University</p> -->
+              <a href="https://www.instagram.com/pruroboticss/" target="_blank"><i class="bi bi-instagram"></i></a>
+              <a href="https://www.linkedin.com/company/pru-robotics/" target="_blank"><i class="bi bi-linkedin"></i></a>
+              <a href="https://github.com/PRU-Robotics" target="_blank"><i class="bi bi-github"></i></a>
+              <a href="https://www.youtube.com/@prurobotics9481" target="_blank"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-4 footer-links">
+            <h4>Quick Access</h4>
+            <ul>
+              <li><a href="/index.html">Home</a></li>
+              <li><a href="#photos">Photo Gallery</a></li>
+              <li><a href="/teams.html">Teams</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-4 footer-links">
+            <h4>Our Teams Community</h4>
+            <ul>
+              <li><a href="https://github.com/PRU-Robotics" target="_blank">PRU-İDA Team</a></li>
+              <li><a href="https://www.instagram.com/pruroboticss/" target="_blank">Axiolite-TENGİZ Team</a></li>
+              <li><a href="https://www.linkedin.com/company/pru-robotics/" target="_blank">Test Team</a></li>
+              <li><a href="https://www.instagram.com/pruroboticss/" target="_blank">Social Media Team</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="container copyright text-center mt-4">
+        <p><span>Copyright © 2025</span> <strong class="px-1 sitename">PRU Robotics</strong> <span>All rights reserved.</span></p>
+      </div>
+    </footer>
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- JS File -->
+    <script type="module" src="/src/js/main.js"></script>
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/node_modules/aos/dist/aos.js"></script>
+    <script>
+      AOS.init({ once: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PRU Robotics — Competitions</title>
+
+    <link href="assets/logo/favicon.png" rel="icon" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&family=Raleway:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/node_modules/aos/dist/aos.css" />
+    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+
+    <style>
+      :root {
+        /* Card size (desktop) */
+        --card-width: 520px;
+        --card-height: 680px;
+
+        /* Card size (mobile) */
+        --card-width-mobile: 340px;
+        --card-height-mobile: 480px;
+      }
+
+      /* On very wide screens, slightly reduce size for better balance */
+      @media (min-width: 1400px) {
+        :root {
+          --card-width: 420px;
+          --card-height: 540px;
+        }
+      }
+
+      /* ===============================================================
+         1) INTEGRATED PAGE STYLES
+         =============================================================== */
+
+      .competition-page {
+        min-height: 90vh;
+        padding: 120px 0;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        border-bottom: 1px solid #eee;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* Shared mosaic background (all competition-page sections) */
+      .competition-page.dark-bg::before,
+      .competition-page.light-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: 0;
+      }
+
+      /* Dark overlay */
+      .competition-page.dark-bg::before {
+        background-image:
+          linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+          url("assets/backgrounds/pru-tiles-bg.jpg");
+      }
+
+      /* Light overlay */
+      .competition-page.light-bg::before {
+        background-image:
+          linear-gradient(rgba(255,255,255,0.78), rgba(255,255,255,0.78)),
+          url("assets/backgrounds/pru-tiles-bg.jpg");
+      }
+
+      /* Bring content above background */
+      .competition-page > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Dark page typography */
+      .competition-page.dark-bg .competition-page-info h3 {
+        color: #fff;
+      }
+      .competition-page.dark-bg .competition-page-info p {
+        color: #f0f0f0;
+      }
+      .competition-page.dark-bg .swipe-indicator {
+        color: #fff;
+        opacity: 0.85;
+      }
+
+      /* Light page typography */
+      .competition-page.light-bg .competition-page-info h3 {
+        color: #222;
+      }
+      .competition-page.light-bg .competition-page-info p {
+        color: #444;
+      }
+      .competition-page.light-bg .swipe-indicator {
+        color: #333;
+        opacity: 0.85;
+      }
+
+      /* Photo deck container */
+      .competition-page .photo-deck-container {
+        position: relative;
+        width: 100%;
+        max-width: var(--card-width);
+        height: var(--card-height);
+        margin: 0 auto;
+        perspective: 1000px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .competition-page .swipe-indicator {
+        text-align: center;
+        margin-top: 20px;
+        font-weight: 600;
+        font-size: 1rem;
+      }
+      .competition-page .swipe-indicator i {
+        font-size: 1.2rem;
+        vertical-align: middle;
+        position: relative;
+        top: -1px;
+      }
+
+      .competition-page-info {
+        text-align: center;
+      }
+      @media (min-width: 992px) {
+        .competition-page-info {
+          text-align: left;
+        }
+      }
+
+      .competition-page-info h3 {
+        font-size: 2.8rem;
+        font-weight: 700;
+      }
+      .competition-page-info p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-top: 20px;
+      }
+
+      /* ===============================================================
+         2) POLAROID PHOTO DECK
+         =============================================================== */
+
+      .photo-card {
+        position: absolute;
+        width: var(--card-width);
+        height: var(--card-height);
+        cursor: grab;
+        user-select: none;
+        transition: transform 0.5s ease, opacity 0.5s ease;
+
+        background-color: #fff;
+        background-image: none;
+
+        padding: 15px 15px 60px 15px;
+        box-sizing: border-box;
+        border-radius: 4px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        touch-action: pan-y; /* helps mobile browsers */
+      }
+
+      .photo-card::before {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        right: 15px;
+        bottom: 60px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-image: var(--photo-url);
+      }
+
+      .photo-card.dragging {
+        cursor: grabbing;
+        transition: none;
+      }
+      .photo-card.fly-off-left {
+        transform: translate(-1000px, 50px) rotate(-45deg) !important;
+        opacity: 0;
+      }
+      .photo-card.fly-off-right {
+        transform: translate(1000px, 50px) rotate(45deg) !important;
+        opacity: 0;
+      }
+
+      /* Swipe indicator animation */
+      .swipe-indicator i:first-child {
+        animation: pulse-left 1.5s infinite ease-in-out;
+      }
+      .swipe-indicator i:last-child {
+        animation: pulse-right 1.5s infinite ease-in-out;
+      }
+      @keyframes pulse-left {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(-3px); }
+      }
+      @keyframes pulse-right {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(3px); }
+      }
+
+      /* ===============================================================
+         2.1) AUTO SWIPE DEMO (NEW)
+         =============================================================== */
+
+      .photo-card.demo-right {
+        transform: translateX(80px) rotate(6deg) !important;
+      }
+
+      .photo-card.demo-left {
+        transform: translateX(-80px) rotate(-6deg) !important;
+      }
+
+      .photo-card.demo-reset {
+        transform: translateX(0) rotate(0) !important;
+      }
+
+      /* ===============================================================
+         3) UPCOMING COMPETITIONS
+         =============================================================== */
+
+      .upcoming-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        height: 100%;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .upcoming-card-link:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .upcoming-card {
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        height: 100%;
+        overflow: hidden;
+      }
+
+      /* Logo: show fully (no cropping) */
+      .upcoming-card .card-img-top {
+        object-fit: contain;
+        object-position: center;
+        height: 220px;
+        width: 100%;
+        background: #fff;
+        padding: 18px;
+        border-radius: 12px 12px 0 0;
+      }
+
+      .upcoming-card .card-body {
+        padding: 1.5rem;
+      }
+      .upcoming-card .card-text {
+        font-size: 0.95rem;
+        color: #666;
+      }
+
+      /* Responsive */
+      @media (max-width: 991px) {
+        .competition-page-info {
+          margin-top: 40px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --card-width: var(--card-width-mobile);
+          --card-height: var(--card-height-mobile);
+        }
+        .competition-page {
+          padding: 80px 0;
+          min-height: auto;
+        }
+        .competition-page-info h3 {
+          font-size: 2.2rem;
+        }
+        .competition-page .photo-deck-container {
+          max-width: 100%;
+        }
+        .photo-card {
+          width: min(var(--card-width), 92vw);
+          height: min(var(--card-height), 120vw);
+        }
+      }
+    </style>
+  </head>
+
+  <body class="index-page">
+    <header id="header" class="header d-flex align-items-center sticky-top">
+      <div class="container-fluid container-xl position-relative d-flex align-items-center">
+        <a href="/index.html" class="logo d-flex align-items-center me-auto">
+          <img src="assets/logo/logo-yatay.png" alt="Main Logo" />
+        </a>
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="/index.html#home">Home</a></li>
+            <li><a href="/index.html#photos">Photo Gallery</a></li>
+            <li><a href="/teams.html">Teams</a></li>
+            <li><a href="/technical.html">Technical</a></li>
+            <li><a href="/competitions.html" class="active">Competitions</a></li>
+            <li><a href="/sponsors.html">Sponsors</a></li>
+            <li><a href="/index.html#about">About Us</a></li>
+            <li><a href="/index.html#contact">Contact</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="competitions-header" style="padding: 60px 0; background: #fff">
+        <div class="container text-center" data-aos="fade-up">
+          <h2 style="font-size: 2.8rem; font-weight: 700">Competition Archive</h2>
+          <p class="lead text-muted">Scroll down to explore our projects and milestones.</p>
+        </div>
+      </section>
+
+      <!-- TEKNOFEST 2025 -->
+      <section class="competition-page dark-bg" id="tk25" data-aos="fade">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-5 col-md-12 competition-page-info" data-aos="fade-right" data-aos-delay="200">
+              <h3>Teknofest 2025</h3>
+              <p>
+                We successfully completed mission tasks at Istanbul Naval Shipyard and were selected as a
+                <strong>Finalist Team</strong> among rigorous competition.
+              </p>
+            </div>
+
+            <div class="col-lg-7 col-md-12" data-aos="fade-left" data-aos-delay="100">
+              <div class="photo-deck-container" id="photoDeck_tk25"></div>
+              <div class="swipe-indicator">
+                <i class="bi bi-arrow-left"></i> SWIPE <i class="bi bi-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NJORD -->
+      <section class="competition-page light-bg" id="njord" data-aos="fade">
+        <div class="container">
+          <div class="row align-items-center g-5 row-reverse">
+            <div class="col-lg-5 col-md-12 competition-page-info" data-aos="fade-left" data-aos-delay="200">
+              <h3>Njord Challenge 2025</h3>
+              <p>
+                Representing our country in Trondheim, Norway. We competed against top global universities and achieved
+                a prestigious <strong>5th Place</strong> ranking.
+              </p>
+            </div>
+
+            <div class="col-lg-7 col-md-12" data-aos="fade-right" data-aos-delay="100">
+              <div class="photo-deck-container" id="photoDeck_njord"></div>
+              <div class="swipe-indicator">
+                <i class="bi bi-arrow-left"></i> SWIPE <i class="bi bi-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEKNOFEST 2023 -->
+      <section class="competition-page dark-bg" id="tk23" data-aos="fade">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-5 col-md-12 competition-page-info" data-aos="fade-right" data-aos-delay="200">
+              <h3>Teknofest 2023</h3>
+              <p>
+                In the 100th anniversary of our Republic, we gained significant field experience in autonomous control
+                and sensor integration at Atatürk Airport.
+              </p>
+            </div>
+
+            <div class="col-lg-7 col-md-12" data-aos="fade-left" data-aos-delay="100">
+              <div class="photo-deck-container" id="photoDeck_tk23"></div>
+              <div class="swipe-indicator">
+                <i class="bi bi-arrow-left"></i> SWIPE <i class="bi bi-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEKNOFEST 2022 -->
+      <section class="competition-page light-bg" id="tk22" data-aos="fade">
+        <div class="container">
+          <div class="row align-items-center g-5 row-reverse">
+            <div class="col-lg-5 col-md-12 competition-page-info" data-aos="fade-left" data-aos-delay="200">
+              <h3>Teknofest 2022</h3>
+              <p>
+                Competed in Samsun (Black Sea region), focusing on hull stability and showcasing our earlier prototype
+                designs.
+              </p>
+            </div>
+
+            <div class="col-lg-7 col-md-12" data-aos="fade-right" data-aos-delay="100">
+              <div class="photo-deck-container" id="photoDeck_tk22"></div>
+              <div class="swipe-indicator">
+                <i class="bi bi-arrow-left"></i> SWIPE <i class="bi bi-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEKNOFEST 2021 -->
+      <section class="competition-page dark-bg" id="tk21" data-aos="fade">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-5 col-md-12 competition-page-info" data-aos="fade-right" data-aos-delay="200">
+              <h3>Teknofest 2021</h3>
+              <p>
+                The foundational years. We developed our first innovative vehicle concepts and competed in the
+                technology festival.
+              </p>
+            </div>
+
+            <div class="col-lg-7 col-md-12" data-aos="fade-left" data-aos-delay="100">
+              <div class="photo-deck-container" id="photoDeck_tk21"></div>
+              <div class="swipe-indicator">
+                <i class="bi bi-arrow-left"></i> SWIPE <i class="bi bi-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEKNOFEST 2020 -->
+      <section class="competition-page light-bg" id="tk20" data-aos="fade">
+        <div class="container">
+          <div class="row align-items-center g-5 row-reverse">
+            <div class="col-lg-5 col-md-12 competition-page-info" data-aos="fade-left" data-aos-delay="200">
+              <h3>Teknofest 2020</h3>
+              <p>Our first step into the ecosystem at Gaziantep, laying the groundwork for PRU Robotics.</p>
+            </div>
+
+            <div class="col-lg-7 col-md-12" data-aos="fade-right" data-aos-delay="100">
+              <div class="photo-deck-container" id="photoDeck_tk20"></div>
+              <div class="swipe-indicator">
+                <i class="bi bi-arrow-left"></i> SWIPE <i class="bi bi-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UPCOMING COMPETITIONS -->
+      <section id="upcoming-competitions" class="py-5" style="background: #f9f9f9">
+        <div class="container" data-aos="fade-up">
+          <div class="section-title text-center mb-5">
+            <h3 style="font-weight: 600">Upcoming Competitions</h3>
+            <p>We are preparing for new goals!</p>
+          </div>
+
+          <div class="row gy-4 justify-content-center">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <a href="#" class="upcoming-card-link">
+                <div class="card upcoming-card">
+                  <img src="assets/logo/roboboat-logo.png" class="card-img-top" alt="RoboBoat Logo" />
+                  <div class="card-body">
+                    <span class="badge bg-primary mb-2">Sarasota, USA</span>
+                    <h5 class="card-title" style="font-weight: 600">RoboBoat 2026</h5>
+                    <p class="card-text">
+                      Feb 19-24, 2026. Developing a modular platform for advanced global autonomy challenges.
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+              <a href="#" class="upcoming-card-link">
+                <div class="card upcoming-card">
+                  <img src="assets/logo/njord-logo.png" class="card-img-top" alt="Njord Logo" />
+                  <div class="card-body">
+                    <span class="badge bg-primary mb-2">Trondheim, Norway</span>
+                    <h5 class="card-title" style="font-weight: 600">Njord Challenge 2026</h5>
+                    <p class="card-text">
+                      August 2026. Returning for the championship with an upgraded autonomy stack.
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+              <a href="#" class="upcoming-card-link">
+                <div class="card upcoming-card">
+                  <img src="assets/logo/teknofest-logo.png" class="card-img-top" alt="Teknofest Logo" />
+                  <div class="card-body">
+                    <span class="badge bg-danger mb-2">Şanlıurfa, Turkiye</span>
+                    <h5 class="card-title" style="font-weight: 600">Teknofest 2026</h5>
+                    <p class="card-text">Sep 30 - Oct 4. Preparing to claim the top spot at Turkiye's largest tech festival.</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div class="container footer-top">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-4 footer-about">
+            <a href="/index.html" class="logo d-flex align-items-center">
+              <img src="assets/logo/logo-yatay.png" alt="Second Logo" />
+            </a>
+            <div class="footer-contact pt-3">
+              <p>Postane, Eflatun St. No:8</p>
+              <p>34940 Tuzla / Istanbul</p>
+              <p>
+                <strong>Email: </strong>
+                <a href="mailto:robot-kulubu@pirireis.edu.tr">robot-kulubu@pirireis.edu.tr</a>
+              </p>
+            </div>
+            <div class="social-links d-flex mt-4">
+              <a href="https://www.instagram.com/pruroboticss/" target="_blank"><i class="bi bi-instagram"></i></a>
+              <a href="https://www.linkedin.com/company/pru-robotics/" target="_blank"><i class="bi bi-linkedin"></i></a>
+              <a href="https://github.com/PRU-Robotics" target="_blank"><i class="bi bi-github"></i></a>
+              <a href="https://www.youtube.com/@pruroboticss/" target="_blank"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-4 footer-links">
+            <h4>Quick Access</h4>
+            <ul>
+              <li><a href="/index.html">Home</a></li>
+              <li><a href="/index.html#photos">Photo Gallery</a></li>
+              <li><a href="/teams.html">Teams</a></li>
+              <li><a href="/technical.html">Technical</a></li>
+              <li><a href="/index.html#about">About Us</a></li>
+              <li><a href="/index.html#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-4 footer-links">
+            <h4>Our Teams Community</h4>
+            <ul>
+              <li><a href="https://github.com/PRU-Robotics" target="_blank">PRU USV Team</a></li>
+              <li><a href="https://www.instagram.com/pruroboticss/" target="_blank">Axiolite–TENGIZ Team</a></li>
+              <li><a href="https://www.linkedin.com/company/pru-robotics/" target="_blank">Test Team</a></li>
+              <li><a href="https://www.instagram.com/pruroboticss/" target="_blank">Social Media Team</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="container copyright text-center mt-4">
+        <p>
+          <span>Copyright © 2025</span>
+          <strong class="px-1 sitename">PRU Robotics</strong>
+          <span>All rights reserved.</span>
+        </p>
+      </div>
+    </footer>
+
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <div id="preloader"></div>
+
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/node_modules/aos/dist/aos.js"></script>
+    <script type="module" src="/src/js/main.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- COMPETITION DATA ---
+        const competitionData = {
+          tk25: {
+            title: "Teknofest 2025",
+            text: "Our latest project in the Teknofest series...",
+            photos: [
+              "assets/photo-gallery/tk25-1.JPG",
+              "assets/photo-gallery/tk25-2.JPG",
+              "assets/photo-gallery/tk25-3.jpg",
+              "assets/photo-gallery/tk25-4.jpg"
+            ],
+          },
+          njord: {
+            title: "Njord Challenge 2025",
+            text: "Representing our country in Norway...",
+            photos: [
+              "assets/photo-gallery/njord25-1.jpg",
+              "assets/photo-gallery/njord25-2.jpg",
+              "assets/photo-gallery/njord25-3.jpg",
+              "assets/photo-gallery/njord25-4.jpg",
+              "assets/photo-gallery/njord25-5.JPG",
+              "assets/photo-gallery/njord25-6.JPG",
+              "assets/photo-gallery/njord25-7.JPG",
+              "assets/photo-gallery/njord25-8.JPG",
+              "assets/photo-gallery/njord25-9.JPG",
+              "assets/photo-gallery/njord25-10.JPG"
+            ],
+          },
+          tk23: {
+            title: "Teknofest 2023",
+            text: "In the 100th anniversary year of our Republic...",
+            photos: [
+              "assets/photo-gallery/tk23-1.png",
+              "assets/photo-gallery/tk23-2.png",
+              "assets/photo-gallery/tk23-3.png",
+              "assets/photo-gallery/tk23-4.jpg"
+            ],
+          },
+          tk22: {
+            title: "Teknofest 2022",
+            text: "In the Unmanned Underwater Systems category...",
+            photos: [
+              "assets/photo-gallery/tk22-1.jpeg",
+              "assets/photo-gallery/tk22-2.jpeg",
+              "assets/photo-gallery/tk22-3.jpeg",
+              "assets/photo-gallery/tk22-4.jpeg",
+              "assets/photo-gallery/tk22-5.jpeg"
+            ],
+          },
+          tk21: {
+            title: "Teknofest 2021",
+            text: "Our 2021 project journey...",
+            photos: [
+              "assets/photo-gallery/tk21-1.jpeg",
+              "assets/photo-gallery/tk21-2.jpeg",
+              "assets/photo-gallery/tk21-3.jpeg",
+              "assets/photo-gallery/tk21-4.jpeg",
+              "assets/photo-gallery/tk21-5.jpeg",
+              "assets/photo-gallery/tk21-6.jpeg",
+              "assets/photo-gallery/tk21-7.jpeg",
+              "assets/photo-gallery/tk21-8.jpeg",
+              "assets/photo-gallery/tk21-9.jpeg"
+            ],
+          },
+          tk20: {
+            title: "Teknofest 2020",
+            text: "Our first step into Teknofest competitions...",
+            photos: [
+              "assets/photo-gallery/tk20-1.jpeg",
+              "assets/photo-gallery/tk20-2.jpeg",
+              "assets/photo-gallery/tk20-3.jpeg",
+              "assets/photo-gallery/tk20-4.jpeg",
+              "assets/photo-gallery/tk20-5.jpeg",
+              "assets/photo-gallery/tk20-6.jpeg"
+            ],
+          },
+        };
+
+        /* ===============================================================
+           1) POLAROID DECK LOGIC
+           =============================================================== */
+
+        function createPhotoDeck(containerElement, photos) {
+          if (!containerElement || !photos || photos.length === 0) {
+            if (containerElement) {
+              containerElement.style.display = "none";
+              const indicator = containerElement.nextElementSibling;
+              if (indicator && indicator.classList.contains("swipe-indicator")) {
+                indicator.style.display = "none";
+              }
+            }
+            return;
+          }
+
+          containerElement.innerHTML = "";
+
+          photos
+            .slice()
+            .reverse()
+            .forEach((photoSrc) => {
+              const card = document.createElement("div");
+              card.className = "photo-card";
+              card.style.setProperty("--photo-url", `url('${photoSrc}')`);
+              containerElement.appendChild(card);
+
+              card.addEventListener("mousedown", (e) => onDragStart(e, card, containerElement));
+              card.addEventListener("touchstart", (e) => onDragStart(e, card, containerElement), { passive: false });
+            });
+
+          updateDeckStack(containerElement);
+        }
+
+        function updateDeckStack(containerElement) {
+          const photoCards = Array.from(containerElement.querySelectorAll(".photo-card"));
+          photoCards.forEach((card, index) => {
+            const zIndex = photoCards.length - index;
+            card.style.zIndex = zIndex;
+
+            if (index === 0) {
+              card.style.transform = "scale(1) translateY(0)";
+              card.style.opacity = "1";
+            } else if (index === 1) {
+              card.style.transform = "scale(0.95) translateY(20px)";
+              card.style.opacity = "1";
+            } else if (index === 2) {
+              card.style.transform = "scale(0.9) translateY(40px)";
+              card.style.opacity = "1";
+            } else {
+              card.style.transform = "scale(0.85) translateY(60px)";
+              card.style.opacity = "0";
+            }
+          });
+        }
+
+        /* ===============================================================
+           1.1) AUTO SWIPE DEMO (NEW)
+           =============================================================== */
+
+        function autoSwipeDemo(deckContainer) {
+          const topCard = deckContainer.querySelector(".photo-card");
+          if (!topCard) return;
+
+          // only once per deck
+          if (deckContainer.dataset.demoPlayed === "true") return;
+          deckContainer.dataset.demoPlayed = "true";
+
+          // wait a bit so user notices
+          setTimeout(() => {
+            topCard.classList.add("demo-right");
+
+            setTimeout(() => {
+              topCard.classList.remove("demo-right");
+              topCard.classList.add("demo-reset");
+
+              setTimeout(() => {
+                topCard.classList.remove("demo-reset");
+                topCard.classList.add("demo-left");
+
+                setTimeout(() => {
+                  topCard.classList.remove("demo-left");
+                  topCard.classList.add("demo-reset");
+
+                  setTimeout(() => {
+                    topCard.classList.remove("demo-reset");
+                  }, 400);
+
+                }, 900);
+
+              }, 600);
+
+            }, 900);
+
+          }, 2200);
+        }
+
+        // --- Drag logic ---
+        let activePhotoCard = null;
+        let isDragging = false;
+        let startX = 0, startY = 0;
+        let offsetX = 0, offsetY = 0;
+        let currentDeckContainer = null;
+
+        function getPoint(e) {
+          if (e.touches && e.touches.length) return { x: e.touches[0].pageX, y: e.touches[0].pageY };
+          return { x: e.pageX, y: e.pageY };
+        }
+
+        function onDragStart(e, cardElement, deckContainer) {
+          if (activePhotoCard) return;
+
+          if (e.type === "touchstart") e.preventDefault();
+
+          activePhotoCard = cardElement;
+          currentDeckContainer = deckContainer;
+
+          isDragging = true;
+          const p = getPoint(e);
+          startX = p.x;
+          startY = p.y;
+
+          activePhotoCard.classList.add("dragging");
+
+          document.addEventListener("mousemove", onDragMove);
+          document.addEventListener("touchmove", onDragMove, { passive: false });
+          document.addEventListener("mouseup", onDragEnd);
+          document.addEventListener("touchend", onDragEnd);
+        }
+
+        function onDragMove(e) {
+          if (!isDragging || !activePhotoCard) return;
+
+          const p = getPoint(e);
+          offsetX = p.x - startX;
+          offsetY = p.y - startY;
+
+          if (Math.abs(offsetX) > Math.abs(offsetY)) e.preventDefault();
+
+          const rotate = offsetX * 0.1;
+          activePhotoCard.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${rotate}deg)`;
+        }
+
+        function onDragEnd() {
+          if (!isDragging || !activePhotoCard || !currentDeckContainer) return;
+
+          isDragging = false;
+          activePhotoCard.classList.remove("dragging");
+
+          document.removeEventListener("mousemove", onDragMove);
+          document.removeEventListener("touchmove", onDragMove);
+          document.removeEventListener("mouseup", onDragEnd);
+          document.removeEventListener("touchend", onDragEnd);
+
+          const swipeThreshold = 100;
+
+          if (Math.abs(offsetX) > swipeThreshold) {
+            const flyOffClass = offsetX > 0 ? "fly-off-right" : "fly-off-left";
+            activePhotoCard.classList.add(flyOffClass);
+
+            const cardToMove = activePhotoCard;
+            const deckContainer = currentDeckContainer;
+
+            setTimeout(() => {
+              cardToMove.className = "photo-card";
+              deckContainer.appendChild(cardToMove);
+              updateDeckStack(deckContainer);
+            }, 500);
+          } else {
+            updateDeckStack(currentDeckContainer);
+          }
+
+          activePhotoCard = null;
+          currentDeckContainer = null;
+          offsetX = 0;
+          offsetY = 0;
+        }
+
+        /* ===============================================================
+           2) BUILD ALL DECKS ON LOAD
+           =============================================================== */
+
+        Object.keys(competitionData).forEach((key) => {
+          const deckContainer = document.getElementById(`photoDeck_${key}`);
+          if (deckContainer) {
+            createPhotoDeck(deckContainer, competitionData[key].photos);
+
+            // NEW: auto swipe demo so user understands swipe
+            autoSwipeDemo(deckContainer);
+          } else {
+            console.warn(`Photo deck not found: #photoDeck_${key}`);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
